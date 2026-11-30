@@ -31,6 +31,10 @@ if (JOKE !== JOKE.trim()) {
 if (JOKE.includes("\n") || JOKE.includes("\r")) {
   fail("joke must be a single line");
 }
+// The gate reads plain UTF-8 text: no control characters may hide in it.
+if (/[\u0000-\u001f\u007f]/.test(JOKE)) {
+  fail("joke must not contain control characters");
+}
 
 const outDir =
   process.env.MAKEFUN_OUTPUT_DIR ??
